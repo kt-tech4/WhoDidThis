@@ -1,0 +1,1390 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Who Did This? | คดีลับเจ้าตูบ — About &amp; Behind the Scenes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-950: #15182d;
+      --navy-900: #1e223d;
+      --navy-800: #282e52;
+      --navy-700: #353d6b;
+      --cream: #fff8eb;
+      --cream-dark: #f4e6cc;
+      --gold: #f6b03e;
+      --gold-light: #ffd166;
+      --gold-deep: #d98218;
+      --mint: #46dfb7;
+      --mint-deep: #1e9e7e;
+      --coral: #f06449;
+      --ink: #1e223d;
+      --ink-muted: #555c7a;
+      --text-light: #fff8eb;
+      --text-light-muted: #c7cde8;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+      --shadow-card: 0 10px 0 rgba(16, 19, 38, 0.28), 0 18px 34px rgba(10, 12, 26, 0.28);
+      --shadow-soft: 0 6px 20px rgba(16, 19, 38, 0.16);
+      --font-display: "Kanit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-body: "Sarabun", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--navy-950);
+      color: var(--text-light);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: var(--font-display);
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Subtle paw background pattern */
+    .paw-bg {
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(246, 176, 62, 0.08) 0, transparent 42%),
+        radial-gradient(circle at 84% 18%, rgba(70, 223, 183, 0.08) 0, transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(124, 92, 255, 0.10) 0, transparent 50%);
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(21, 24, 45, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid rgba(255, 248, 235, 0.1);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--cream);
+    }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--navy-950);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      box-shadow: 0 3px 0 var(--gold-deep);
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 22px;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      color: var(--text-light-muted);
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--navy-800);
+      border: 2px solid rgba(255, 248, 235, 0.18);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      color: var(--text-light-muted);
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .lang-btn.active {
+      background: var(--gold);
+      color: var(--navy-950);
+    }
+
+    @media (min-width: 860px) {
+      .nav-links { display: flex; }
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      padding: 56px 0 68px;
+      overflow: hidden;
+      background:
+        repeating-conic-gradient(
+          from 0deg at 72% 45%,
+          rgba(255, 248, 235, 0.025) 0deg 4deg,
+          transparent 4deg 14deg
+        ),
+        linear-gradient(165deg, #1d2140 0%, #2b2452 55%, #181c33 100%);
+      border-bottom: 3px solid rgba(246, 176, 62, 0.25);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    @media (min-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 44px;
+      }
+      .hero { padding: 76px 0 84px; }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(70, 223, 183, 0.14);
+      border: 1.5px solid rgba(70, 223, 183, 0.45);
+      color: var(--mint);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      color: var(--cream);
+      letter-spacing: -0.01em;
+    }
+    .hero-subtitle-th {
+      font-size: clamp(1.3rem, 3vw, 1.9rem);
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-top: 6px;
+    }
+    .hero-lead {
+      margin: 18px 0 28px;
+      font-size: 1.08rem;
+      color: var(--text-light-muted);
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.98rem;
+      padding: 13px 22px;
+      border-radius: 14px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+    .btn:focus-visible {
+      outline: 3px solid var(--mint);
+      outline-offset: 2px;
+    }
+    .btn-primary {
+      background: linear-gradient(180deg, var(--gold-light), var(--gold));
+      color: var(--navy-950);
+      border-color: #fff3d1;
+      box-shadow: 0 5px 0 var(--gold-deep);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 var(--gold-deep);
+    }
+    .btn-primary:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--gold-deep);
+    }
+    .btn-secondary {
+      background: var(--navy-800);
+      color: var(--cream);
+      border-color: rgba(255, 248, 235, 0.25);
+    }
+    .btn-secondary:hover {
+      background: var(--navy-700);
+      border-color: var(--gold-light);
+    }
+    .btn-pending {
+      background: rgba(255, 248, 235, 0.1);
+      color: var(--cream);
+      border: 2px dashed rgba(255, 209, 102, 0.55);
+      cursor: default;
+    }
+
+    .hero-meta {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 0.88rem;
+      color: var(--text-light-muted);
+    }
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Hero Mascot Case Card */
+    .mascot-card {
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: var(--radius-lg);
+      border: 4px solid var(--navy-900);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      position: relative;
+    }
+    .mascot-topbar {
+      background: var(--navy-900);
+      color: var(--cream);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+    }
+    .case-pill {
+      background: var(--gold);
+      color: var(--navy-950);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+    .mascot-stage {
+      padding: 26px 22px 22px;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(255, 209, 102, 0.35), transparent 65%),
+        linear-gradient(180deg, #fff8eb 0%, #f8ebd2 100%);
+      text-align: center;
+    }
+    .shiba-svg {
+      width: 196px;
+      height: 196px;
+      margin: 0 auto 10px;
+      display: block;
+      animation: shibaBob 3.2s ease-in-out infinite;
+    }
+    @keyframes shibaBob {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(-1.5deg); }
+    }
+    .speech-box {
+      background: var(--navy-900);
+      color: var(--cream);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      border: 2px solid var(--gold-light);
+      display: inline-block;
+      max-width: 100%;
+    }
+    .loading-preview {
+      margin-top: 14px;
+      text-align: left;
+      background: rgba(30, 34, 61, 0.08);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    .loading-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+    .loading-track {
+      height: 10px;
+      background: rgba(30, 34, 61, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .loading-fill {
+      width: 78%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--mint-deep), var(--mint));
+      border-radius: 999px;
+    }
+
+    /* Section Shell */
+    section.band {
+      padding: 68px 0;
+    }
+    section.band-alt {
+      background: var(--navy-900);
+      border-top: 2px solid rgba(255, 248, 235, 0.07);
+      border-bottom: 2px solid rgba(255, 248, 235, 0.07);
+    }
+    .section-head {
+      margin-bottom: 34px;
+      max-width: 720px;
+    }
+    .section-tag {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: clamp(1.65rem, 3.2vw, 2.3rem);
+      font-weight: 700;
+      color: var(--cream);
+    }
+    .section-desc {
+      margin-top: 10px;
+      color: var(--text-light-muted);
+      font-size: 1.02rem;
+    }
+
+    /* Inspiration / Story Card */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 860px) {
+      .story-grid {
+        grid-template-columns: 1.35fr 0.65fr;
+      }
+    }
+    .cream-card {
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: var(--radius-lg);
+      border: 3px solid var(--navy-800);
+      box-shadow: var(--shadow-card);
+      padding: 28px;
+    }
+    .story-quote {
+      font-size: 1.12rem;
+      line-height: 1.8;
+      margin: 0;
+    }
+    .story-quote p { margin: 0 0 14px; }
+    .story-quote p:last-child { margin-bottom: 0; }
+
+    .navy-card {
+      background: var(--navy-800);
+      border: 2px solid rgba(255, 248, 235, 0.14);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+    .navy-card h3 {
+      color: var(--gold-light);
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+    .navy-card p {
+      margin: 0;
+      color: var(--text-light-muted);
+      font-size: 0.96rem;
+    }
+    .fact-list {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 0;
+      display: grid;
+      gap: 10px;
+    }
+    .fact-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 0.94rem;
+      color: var(--cream);
+    }
+
+    /* How to Play + Interactive A/D Meter */
+    .loop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+    .step-card {
+      background: var(--navy-800);
+      border: 2px solid rgba(255, 248, 235, 0.14);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      position: relative;
+    }
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--gold);
+      color: var(--navy-950);
+      font-family: var(--font-display);
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+      box-shadow: 0 3px 0 var(--gold-deep);
+    }
+    .step-card h3 {
+      font-size: 1.08rem;
+      color: var(--cream);
+      margin-bottom: 6px;
+    }
+    .step-card p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--text-light-muted);
+    }
+
+    /* Interactive Mini-Game Bar */
+    .meter-demo {
+      background: var(--navy-950);
+      border: 3px solid var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+    .meter-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .meter-status {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(70, 223, 183, 0.18);
+      color: var(--mint);
+      border: 1.5px solid var(--mint);
+    }
+    .meter-status.danger {
+      background: rgba(240, 100, 73, 0.2);
+      color: #ff9c8a;
+      border-color: var(--coral);
+    }
+    .meter-controls {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 14px;
+      align-items: center;
+    }
+    .key-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      border: 2px solid #fff3d1;
+      background: linear-gradient(180deg, var(--gold-light), var(--gold));
+      color: var(--navy-950);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.25rem;
+      box-shadow: 0 4px 0 var(--gold-deep);
+      cursor: pointer;
+      user-select: none;
+    }
+    .key-btn:active, .key-btn.pressed {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--gold-deep);
+    }
+    .meter-track {
+      position: relative;
+      height: 28px;
+      background: #3a314c;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 248, 235, 0.25);
+      overflow: hidden;
+    }
+    .meter-green {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 34%;
+      width: 32%;
+      background: linear-gradient(180deg, #62f0ca, var(--mint));
+      border-radius: 999px;
+    }
+    .meter-needle {
+      position: absolute;
+      top: -3px;
+      bottom: -3px;
+      width: 10px;
+      margin-left: -5px;
+      left: 50%;
+      background: var(--cream);
+      border: 2px solid var(--navy-950);
+      border-radius: 999px;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.65);
+    }
+    .meter-hint {
+      margin: 12px 0 0;
+      font-size: 0.88rem;
+      color: var(--text-light-muted);
+      text-align: center;
+    }
+
+    /* Scene Showcase / Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .scene-card {
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: var(--radius-md);
+      border: 3px solid var(--navy-800);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+    }
+    .scene-visual {
+      padding: 18px;
+      min-height: 158px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      background: linear-gradient(145deg, #262b4d, #1c2038);
+      color: var(--cream);
+    }
+    .scene-visual.warm { background: linear-gradient(145deg, #3c2f59, #24294a); }
+    .scene-visual.mint { background: linear-gradient(145deg, #1f3c4c, #1c2541); }
+    .scene-visual.mugshot {
+      background:
+        repeating-linear-gradient(
+          0deg,
+          #e8e6ee 0px, #e8e6ee 22px,
+          #bfc3d4 22px, #bfc3d4 24px
+        );
+      color: var(--ink);
+    }
+    .scene-badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+    }
+    .scene-pill {
+      background: var(--gold);
+      color: var(--navy-950);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .scene-pill.dark {
+      background: var(--navy-900);
+      color: var(--cream);
+    }
+    .scene-pill.grade-f {
+      background: var(--coral);
+      color: #fff;
+    }
+    .scene-dialogue {
+      background: var(--navy-900);
+      color: var(--cream);
+      border: 2px solid var(--gold-light);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      margin-top: 14px;
+    }
+    .scene-body {
+      padding: 16px 18px 18px;
+      flex: 1;
+    }
+    .scene-body h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    .scene-body p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    /* Creator & AI Section */
+    .creator-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    @media (min-width: 820px) {
+      .creator-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .role-card {
+      background: var(--navy-800);
+      border: 2px solid rgba(255, 248, 235, 0.14);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+    }
+    .role-card.highlight {
+      background: var(--cream);
+      color: var(--ink);
+      border-color: var(--gold);
+    }
+    .role-badge {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .role-card.highlight .role-badge {
+      background: var(--navy-900);
+      color: var(--gold-light);
+    }
+    .role-card:not(.highlight) .role-badge {
+      background: rgba(70, 223, 183, 0.16);
+      color: var(--mint);
+    }
+    .role-card h3 { font-size: 1.3rem; margin-bottom: 10px; }
+    .role-card p { margin: 0 0 12px; font-size: 0.96rem; }
+    .role-card.highlight p { color: var(--ink-muted); }
+    .role-card:not(.highlight) p { color: var(--text-light-muted); }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .chip {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(30, 34, 61, 0.1);
+      color: var(--ink);
+    }
+    .role-card:not(.highlight) .chip {
+      background: rgba(255, 248, 235, 0.1);
+      color: var(--cream);
+    }
+
+    /* Status & Roadmap */
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .status-card {
+      background: var(--navy-800);
+      border: 2px solid rgba(255, 248, 235, 0.14);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+    .status-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot.mint { background: var(--mint); }
+    .dot.gold { background: var(--gold); }
+    .dot.coral { background: var(--coral); }
+    .status-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text-light-muted);
+      font-size: 0.93rem;
+      display: grid;
+      gap: 8px;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 36px 0;
+      border-top: 2px solid rgba(255, 248, 235, 0.1);
+      background: var(--navy-950);
+      color: var(--text-light-muted);
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+  </style>
+</head>
+<body class="paw-bg">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge" aria-hidden="true">🐾</span>
+        <span>Who Did This?</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#inspiration" data-i18n="nav_inspiration">แรงบันดาลใจ</a>
+        <a href="#gameplay" data-i18n="nav_gameplay">วิธีเล่น</a>
+        <a href="#gallery" data-i18n="nav_gallery">ตัวอย่างฉาก</a>
+        <a href="#creator" data-i18n="nav_creator">เบื้องหลัง &amp; AI</a>
+        <a href="#roadmap" data-i18n="nav_roadmap">สถานะ &amp; แผนต่อไป</a>
+      </nav>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" id="btn-th" aria-pressed="true">TH</button>
+        <button type="button" class="lang-btn" id="btn-en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow" data-i18n="hero_eyebrow">🐾 Roblox Game Showcase · Version 16–17</div>
+          <h1 class="hero-title">Who Did This?</h1>
+          <div class="hero-subtitle-th" data-i18n="hero_subtitle">คดีลับเจ้าตูบ</div>
+          <p class="hero-lead" data-i18n="hero_lead">
+            เกมสืบสวนสุดป่วนที่ได้แรงบันดาลใจจากคลิปหมาทำของพังตามเน็ต เมื่อเจ้าของเดินมาถามว่า “ใครทำ!” เจ้าตูบทุกตัวก็พร้อมใจกันทำหน้ามึน ๆ เนียน ๆ เหมือนไม่มีอะไรเกิดขึ้น
+          </p>
+          <div class="hero-actions">
+            <span class="btn btn-pending" data-i18n="hero_cta_pending">
+              🎮 เล่นบน Roblox (รอ URL สาธารณะ)
+            </span>
+            <a href="#inspiration" class="btn btn-primary" data-i18n="hero_cta_story">
+              อ่านเรื่องราวเบื้องหลัง ↓
+            </a>
+          </div>
+          <div class="hero-meta">
+            <span data-i18n="meta_platform">🕹️ แพลตฟอร์ม: Roblox</span>
+            <span data-i18n="meta_release">📅 เปิดให้เล่น: 1 มกราคม 2027</span>
+            <span data-i18n="meta_creator">👩‍💻 ออกแบบโดย กฤตติยา อาศัยศาสน์ (Kathy)</span>
+          </div>
+        </div>
+
+        <div class="mascot-card" aria-label="Who Did This Detective Shiba">
+          <div class="mascot-topbar">
+            <span data-i18n="card_case_label">แฟ้มคดี · CASE FILE</span>
+            <span class="case-pill">V16–17</span>
+          </div>
+          <div class="mascot-stage">
+            <!-- Golden-Orange Detective Shiba SVG -->
+            <svg class="shiba-svg" viewBox="0 0 220 220" role="img" aria-label="Golden-orange Shiba Inu holding a magnifying glass">
+              <!-- Ears -->
+              <polygon points="56,78 44,28 92,56" fill="#e6942a" stroke="#1e223d" stroke-width="5" stroke-linejoin="round"/>
+              <polygon points="60,70 53,41 82,58" fill="#ffd9b3"/>
+              <polygon points="164,78 176,28 128,56" fill="#e6942a" stroke="#1e223d" stroke-width="5" stroke-linejoin="round"/>
+              <polygon points="160,70 167,41 138,58" fill="#ffd9b3"/>
+              <!-- Head -->
+              <ellipse cx="110" cy="112" rx="68" ry="60" fill="#f6b03e" stroke="#1e223d" stroke-width="5"/>
+              <!-- Cream Face Mask -->
+              <path d="M52,120 Q78,96 110,114 Q142,96 168,120 Q168,166 110,170 Q52,166 52,120 Z" fill="#fff8eb"/>
+              <!-- Eyebrows -->
+              <ellipse cx="82" cy="86" rx="9" ry="5" fill="#fff8eb"/>
+              <ellipse cx="138" cy="86" rx="9" ry="5" fill="#fff8eb"/>
+              <!-- Eyes -->
+              <circle cx="82" cy="108" r="12" fill="#1e223d"/>
+              <circle cx="78" cy="104" r="4" fill="#ffffff"/>
+              <circle cx="138" cy="108" r="12" fill="#1e223d"/>
+              <circle cx="134" cy="104" r="4" fill="#ffffff"/>
+              <!-- Sweat drop -->
+              <path d="M164,95 Q172,107 164,113 Q156,107 164,95 Z" fill="#46dfb7" stroke="#1e223d" stroke-width="2.5"/>
+              <!-- Blush -->
+              <ellipse cx="64" cy="126" rx="10" ry="5" fill="#f79d9d" opacity="0.8"/>
+              <ellipse cx="156" cy="126" rx="10" ry="5" fill="#f79d9d" opacity="0.8"/>
+              <!-- Nose & Mouth -->
+              <ellipse cx="110" cy="126" rx="11" ry="8" fill="#1e223d"/>
+              <path d="M98,140 Q110,147 122,140" fill="none" stroke="#1e223d" stroke-width="4" stroke-linecap="round"/>
+              <!-- Collar -->
+              <path d="M70,166 Q110,180 150,166" fill="none" stroke="#f06449" stroke-width="9" stroke-linecap="round"/>
+              <circle cx="110" cy="176" r="10" fill="#ffd166" stroke="#1e223d" stroke-width="3.5"/>
+              <!-- Magnifying Glass -->
+              <line x1="176" y1="168" x2="202" y2="196" stroke="#1e223d" stroke-width="10" stroke-linecap="round"/>
+              <line x1="176" y1="168" x2="202" y2="196" stroke="#f6b03e" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="158" cy="148" r="24" fill="rgba(70, 223, 183, 0.28)" stroke="#1e223d" stroke-width="5"/>
+              <path d="M146,138 A14,14 0 0 1 162,134" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+            <div class="speech-box" data-i18n="card_speech">“กระถางล้มเองครับ… ผมไม่ได้ทำนะ!”</div>
+            <div class="loading-preview">
+              <div class="loading-label">
+                <span data-i18n="card_tip_label">เคล็ดลับหน้าจอโหลด (V17)</span>
+                <span>78%</span>
+              </div>
+              <div class="loading-track"><div class="loading-fill"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inspiration & Story -->
+    <section class="band" id="inspiration">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-tag" data-i18n="insp_tag">Concept &amp; Inspiration</div>
+          <h2 class="section-title" data-i18n="insp_title">จุดเริ่มต้นของ “คดีลับเจ้าตูบ”</h2>
+          <p class="section-desc" data-i18n="insp_sub">
+            จากคลิปหมาตลก ๆ ที่ชอบดูบนอินเทอร์เน็ต สู่ไอเดียเกมสืบสวนน่ารัก ๆ ที่ให้ผู้เล่นมาสังเกตและจับผิดเจ้าตูบ
+          </p>
+        </div>
+
+        <div class="story-grid">
+          <div class="cream-card">
+            <div class="story-quote" data-i18n="insp_story">
+              <p>เคยไถฟีดไปเจอคลิปหมาตามอินเทอร์เน็ตที่แอบทำข้าวของพัง แล้วพอเจ้าของเดินมาถามว่า <strong>“ใครทำ!”</strong> เจ้าตูบก็พร้อมใจกันทำหน้ามึน ๆ เนียน ๆ เหมือนไม่มีอะไรเกิดขึ้นไหมคะ? ยิ่งบ้านไหนเลี้ยงหมาหลายตัว ยิ่งตลก เพราะมันจะมีอยู่ตัวนึงที่พยายามทำเนียนเกินเบอร์ จนกลายเป็นตัวที่มีพิรุธที่สุดไปซะงั้น</p>
+              <p>ส่วนตัวชอบดูคลิปหมาแนวนี้มาก ดูทีไรก็ขำทุกที เลยเกิดไอเดียว่าถ้าเอาความกวน ๆ น่ารัก ๆ แบบนี้มาทำเป็นเกมสืบสวนเล็ก ๆ ให้คนเล่นได้ลองสังเกตและจับผิดเจ้าตูบดู ก็น่าจะสนุกดี — นี่แหละค่ะจุดเริ่มต้นของ <strong>Who Did This? คดีลับเจ้าตูบ</strong></p>
+            </div>
+          </div>
+
+          <div class="navy-card">
+            <h3 data-i18n="world_title">โลกของเกมในเวอร์ชันปัจจุบัน</h3>
+            <p data-i18n="world_desc">
+              ฉากห้อง 3 มิติที่สร้างขึ้นจากโมเดลต้นฉบับเมื่อเริ่มด่าน พร้อมเคลื่อนกล้องเข้าสู่ฉากโดยไม่ต้องวาร์ปไป Place อื่น
+            </p>
+            <ul class="fact-list">
+              <li data-i18n="world_item_1">🏠 ฉากห้อง 3 มิติพร้อมหลักฐานป่วน ๆ รอบตัว</li>
+              <li data-i18n="world_item_2">🐕 ตัวละครเจ้าของสุนัขและเจ้าตูบชิบะสุดน่ารัก</li>
+              <li data-i18n="world_item_3">📂 ธีมแฟ้มคดี ลายอุ้งเท้า กระดูก และหน้าจอโหลดพร้อมเคล็ดลับภาษาไทย</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to Play + Interactive A/D Meter -->
+    <section class="band band-alt" id="gameplay">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-tag" data-i18n="play_tag">Core Gameplay Loop</div>
+          <h2 class="section-title" data-i18n="play_title">วิธีเล่นและจังหวะการสอบสวน</h2>
+          <p class="section-desc" data-i18n="play_sub">
+            เริ่มจากหน้าเมนูเลือกด่านและเจ้าตูบ เข้าสู่ฉาก 3 มิติ รักษาเข็มให้อยู่ในแถบสีเขียว ตอบคำถาม และรับแฟ้มสรุปคดี
+          </p>
+        </div>
+
+        <div class="loop-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3 data-i18n="step1_title">เลือกด่าน &amp; เจ้าตูบ</h3>
+            <p data-i18n="step1_desc">ดูด่านและเจ้าตูบทั้งหมดได้จากหน้าเมนู ด่านและหมาที่ยังล็อกสามารถดูได้ แต่ต้องผ่านด่านก่อนหน้าหรือซื้อก่อนจึงจะกดเล่นได้</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3 data-i18n="step2_title">คุมเข็มด้วย A / D</h3>
+            <p data-i18n="step2_desc">กด A หรือ D ตามจังหวะเพื่อรักษาเข็มให้อยู่ในแถบสีเขียว ทั้งช่วงคุมหางและช่วงสบตาเจ้าของ</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3 data-i18n="step3_title">คัตซีน &amp; ตอบคำถาม</h3>
+            <p data-i18n="step3_desc">รับมือคำถามภาษาไทยและเหตุการณ์ป่วน ๆ ระหว่างสอบสวน เช่น แมวหลับหรือแมวตื่น</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">4</div>
+            <h3 data-i18n="step4_title">แฟ้มสรุปคดี &amp; สะสม</h3>
+            <p data-i18n="step4_desc">ดูเกรดและรางวัลแยกกันชัดเจน รับแต้มไปซื้อเจ้าตูบตัวใหม่ พร้อมสะสมสมุดฉากจบและสถิติ</p>
+          </div>
+        </div>
+
+        <!-- Interactive Mini-Demo -->
+        <div class="meter-demo">
+          <div class="meter-header">
+            <div>
+              <h3 class="font-display" style="font-size:1.12rem;color:var(--cream);" data-i18n="demo_title">
+                ลองเล่นกลไกคุมเข็ม (A / D)
+              </h3>
+            </div>
+            <div class="meter-status" id="meter-status" data-i18n="demo_safe">ทำหน้าใส ๆ ไว้! (อยู่ในแถบสีเขียว)</div>
+          </div>
+
+          <div class="meter-controls">
+            <button type="button" class="key-btn" id="key-a" aria-label="Press A">A</button>
+            <div class="meter-track" aria-hidden="true">
+              <div class="meter-green"></div>
+              <div class="meter-needle" id="meter-needle"></div>
+            </div>
+            <button type="button" class="key-btn" id="key-d" aria-label="Press D">D</button>
+          </div>
+
+          <p class="meter-hint" data-i18n="demo_hint">
+            กดปุ่ม A / D บนคีย์บอร์ด หรือแตะปุ่ม A / D ด้านข้าง เพื่อคุมเข็มให้อยู่ในโซนสีเขียวมิ้นต์
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene Showcase / Gallery -->
+    <section class="band" id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-tag" data-i18n="gal_tag">In-Game Moments</div>
+          <h2 class="section-title" data-i18n="gal_title">ตัวอย่างฉากและโมเมนต์จากเกมจริง</h2>
+          <p class="section-desc" data-i18n="gal_sub">
+            ไฮไลต์จากฉากทดสอบและวิดีโอตัวอย่าง (คดีที่ 03 แทะรองเท้า และคดีที่ 04 กระถางแตก) ที่สะท้อนโทนภาพและอารมณ์ขันของเกม
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <article class="scene-card">
+            <div class="scene-visual">
+              <div class="scene-badge-row">
+                <span class="scene-pill" data-i18n="sc1_pill">คดีที่ 04</span>
+                <span class="scene-pill dark">ข้าม [ R ]</span>
+              </div>
+              <div class="scene-dialogue" data-i18n="sc1_quote">แม่ถามว่า “ให้แม่เปิดกล้องดูไหมลูก?”</div>
+            </div>
+            <div class="scene-body">
+              <h3 data-i18n="sc1_title">ฉากสอบสวนจากเจ้าของ</h3>
+              <p data-i18n="sc1_desc">เจ้าของยืนถือแฟ้มหลักฐานพร้อมสีหน้าจริงจัง เตรียมไล่ต้อนเจ้าตูบด้วยคำถามสุดกดดัน</p>
+            </div>
+          </article>
+
+          <article class="scene-card">
+            <div class="scene-visual warm">
+              <div class="scene-badge-row">
+                <span class="scene-pill" data-i18n="sc2_pill">คดีที่ 04 · เส้นสปีด</span>
+                <span class="scene-pill dark">🐾</span>
+              </div>
+              <div class="scene-dialogue" data-i18n="sc2_quote">เจ้าหมาคิดว่า “กระถางล้มเองครับ”</div>
+            </div>
+            <div class="scene-body">
+              <h3 data-i18n="sc2_title">ทำหน้าใสซื่อสู้กล้อง</h3>
+              <p data-i18n="sc2_desc">ซูมหน้าเจ้าตูบพร้อมเอฟเฟกต์เส้นสปีดแบบการ์ตูน และความคิดในใจสุดเนียน</p>
+            </div>
+          </article>
+
+          <article class="scene-card">
+            <div class="scene-visual mint">
+              <div class="scene-badge-row">
+                <span class="scene-pill" data-i18n="sc3_pill">คดีที่ 03 · แทะรองเท้า</span>
+                <span class="scene-pill dark" data-i18n="sc3_badge">ความสงสัย 0% → 7%</span>
+              </div>
+              <div class="scene-dialogue" data-i18n="sc3_quote">คุมหาง &amp; สบตา · “ยื่นจมูกให้แม่เช็ด”</div>
+            </div>
+            <div class="scene-body">
+              <h3 data-i18n="sc3_title">จังหวะคุมเข็มและเลือกคำตอบ</h3>
+              <p data-i18n="sc3_desc">สลับระหว่างคุมหางและสบตาด้วย A/D พร้อมเหตุการณ์แทรกและตัวเลือกคำตอบภาษาไทย 3 ข้อ</p>
+            </div>
+          </article>
+
+          <article class="scene-card">
+            <div class="scene-visual mugshot">
+              <div class="scene-badge-row">
+                <span class="scene-pill dark" data-i18n="sc4_pill">โดนจับแล้ว! · แฟ้มที่ 04</span>
+                <span class="scene-pill grade-f">F</span>
+              </div>
+              <div class="scene-dialogue" data-i18n="sc4_quote">สถานีตำรวจสี่ขา · บทลงโทษ: อาบน้ำทันที!</div>
+            </div>
+            <div class="scene-body">
+              <h3 data-i18n="sc4_title">ฉากถ่ายรูปผู้ต้องหา &amp; แฟ้มคดี</h3>
+              <p data-i18n="sc4_desc">เมื่อความสงสัยพุ่งถึง 100% เจ้าของจะเดินมาอุ้มไปถ่ายรูปผู้ต้องหา พร้อมสรุปหลักฐานและเกรดชัดเจน</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Creator & AI -->
+    <section class="band band-alt" id="creator">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-tag" data-i18n="cr_tag">Behind the Scenes</div>
+          <h2 class="section-title" data-i18n="cr_title">ผู้สร้างเกมและการทำงานร่วมกับ AI</h2>
+          <p class="section-desc" data-i18n="cr_sub">
+            โปรเจกต์นี้ผสานประสบการณ์ด้าน Product Ownership, UX/UI Design และการพัฒนาซอฟต์แวร์ เข้ากับการใช้ AI เป็นผู้ช่วยลงมือสร้างจริง
+          </p>
+        </div>
+
+        <div class="creator-grid">
+          <div class="role-card highlight">
+            <span class="role-badge" data-i18n="cr_human_badge">Creator &amp; Designer</span>
+            <h3 data-i18n="cr_human_name">กฤตติยา อาศัยศาสน์ (Kathy)</h3>
+            <p data-i18n="cr_human_desc">
+              เป็นผู้คิดแนวคิดเกม ออกแบบการเล่นและประสบการณ์ผู้เล่นด้วยตนเอง ตั้งแต่การวางเงื่อนไขปลดล็อกด่านและเจ้าตูบ การตรวจรับระบบเซฟ การให้ข้อเสนอแนะงานโมเดลและ UI ทั้งเกม การกำหนดแอนิเมชันการ์ดสินค้า ไปจนถึงการตรวจความพอดีของขอบหน้าจอ 6 ขนาด
+            </p>
+            <div class="chip-row">
+              <span class="chip">Game Concept</span>
+              <span class="chip">Product Ownership</span>
+              <span class="chip">UX/UI Design</span>
+              <span class="chip">QA &amp; Direction</span>
+            </div>
+          </div>
+
+          <div class="role-card">
+            <span class="role-badge" data-i18n="cr_ai_badge">AI-Assisted Development</span>
+            <h3 data-i18n="cr_ai_name">AI ผ่าน Roblox Studio MCP</h3>
+            <p data-i18n="cr_ai_desc">
+              ใช้ AI ช่วยด้านการเขียนโค้ดและนำแนวคิดไปพัฒนาเป็นเกมจริงใน Roblox Studio ผ่าน MCP ทั้งการสร้างและปรับปรุงสคริปต์ ระบบด่าน ร้านค้า แอนิเมชันหน้าจอโหลด การแก้ชิ้นส่วนโมเดลที่ซ้อนกัน และการทดสอบปรับแต่ง UI ตามคำสั่งของผู้สร้างอย่างตรงไปตรงมา
+            </p>
+            <div class="chip-row">
+              <span class="chip">Roblox Studio MCP</span>
+              <span class="chip">Luau Scripting</span>
+              <span class="chip">UI Iteration</span>
+              <span class="chip">Debugging</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Status & Roadmap -->
+    <section class="band" id="roadmap">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-tag" data-i18n="rm_tag">Status &amp; Roadmap</div>
+          <h2 class="section-title" data-i18n="rm_title">สถานะการพัฒนา (V16–17) &amp; แผนต่อไป</h2>
+          <p class="section-desc" data-i18n="rm_sub">
+            แยกชัดเจนระหว่างระบบที่พัฒนาแล้ว ส่วนที่ยังรอการยืนยันบนเวอร์ชันเผยแพร่จริง และแผนในอนาคต
+          </p>
+        </div>
+
+        <div class="status-grid">
+          <div class="status-card">
+            <h3><span class="dot mint"></span><span data-i18n="st_done_title">พัฒนาและทดสอบใน V16–17</span></h3>
+            <ul>
+              <li data-i18n="st_done_1">ระบบด่านแบบปลดล็อกตามความคืบหน้า ป้องกันการกดข้ามด่าน</li>
+              <li data-i18n="st_done_2">ร้านค้าและเลือกเจ้าตูบ พร้อมการ์ดชิบะ 3 แบบที่มีแอนิเมชันนุ่มนวล</li>
+              <li data-i18n="st_done_3">แต้ม รางวัล เกรด หน้าสรุปแฟ้มคดี สมุดฉากจบ สถิติ และกลไกคุมเข็ม A/D</li>
+              <li data-i18n="st_done_4">หน้า Loading Screen (V17) เจ้าตูบขยับหัว-กลอกตา พร้อมเคล็ดลับภาษาไทย</li>
+            </ul>
+          </div>
+
+          <div class="status-card">
+            <h3><span class="dot gold"></span><span data-i18n="st_pending_title">รอการยืนยันบนเวอร์ชันเผยแพร่</span></h3>
+            <ul>
+              <li data-i18n="st_pending_1">ระบบเซฟข้ามเซิร์ฟเวอร์จริง (ทดสอบจำลองโหลดผ่านแล้ว แต่รอเปิด API Services ทดสอบจริง)</li>
+              <li data-i18n="st_pending_2">ลิงก์ Roblox URL สาธารณะ และยืนยันว่า V17 เป็นเวอร์ชันที่เผยแพร่ล่าสุด</li>
+              <li data-i18n="st_pending_3">รายชื่อคดีทั้งหมด จำนวนด่าน เงื่อนไขโหมด Single / Multiplayer</li>
+            </ul>
+          </div>
+
+          <div class="status-card">
+            <h3><span class="dot coral"></span><span data-i18n="st_future_title">แผนต่อไป (Roadmap)</span></h3>
+            <ul>
+              <li data-i18n="st_future_1"><strong>Web Version:</strong> วางแผนพัฒนาเวอร์ชันเล่นบนเว็บในอนาคต (ยังไม่ได้เปิดให้เล่นในปัจจุบัน)</li>
+              <li data-i18n="st_future_2">อัปเดตภาพสกรีนช็อตและวิดีโอเดโมฉบับเต็มบนหน้าเว็บเมื่ออัปโหลดขึ้น GitHub</li>
+              <li data-i18n="st_future_3">เปิดปุ่ม “เล่นบน Roblox” ทันทีเมื่อยืนยัน URL สาธารณะเรียบร้อย</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div data-i18n="footer_left">🐾 Who Did This? | คดีลับเจ้าตูบ — ออกแบบโดย กฤตติยา อาศัยศาสน์ (Kathy)</div>
+      <a href="#top" style="color:var(--gold-light);font-family:var(--font-display);" data-i18n="footer_top">กลับขึ้นด้านบน ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    const COPY = {
+      th: {
+        nav_inspiration: "แรงบันดาลใจ",
+        nav_gameplay: "วิธีเล่น",
+        nav_gallery: "ตัวอย่างฉาก",
+        nav_creator: "เบื้องหลัง & AI",
+        nav_roadmap: "สถานะ & แผนต่อไป",
+        hero_eyebrow: "🐾 Roblox Game Showcase · Version 16–17",
+        hero_subtitle: "คดีลับเจ้าตูบ",
+        hero_lead: "เกมสืบสวนสุดป่วนที่ได้แรงบันดาลใจจากคลิปหมาทำของพังตามเน็ต เมื่อเจ้าของเดินมาถามว่า “ใครทำ!” เจ้าตูบทุกตัวก็พร้อมใจกันทำหน้ามึน ๆ เนียน ๆ เหมือนไม่มีอะไรเกิดขึ้น",
+        hero_cta_pending: "🎮 เล่นบน Roblox (รอ URL สาธารณะ)",
+        hero_cta_story: "อ่านเรื่องราวเบื้องหลัง ↓",
+        meta_platform: "🕹️ แพลตฟอร์ม: Roblox",
+        meta_release: "📅 เปิดให้เล่น: 1 มกราคม 2027",
+        meta_creator: "👩‍💻 ออกแบบโดย กฤตติยา อาศัยศาสน์ (Kathy)",
+        card_case_label: "แฟ้มคดี · CASE FILE",
+        card_speech: "“กระถางล้มเองครับ… ผมไม่ได้ทำนะ!”",
+        card_tip_label: "เคล็ดลับหน้าจอโหลด (V17)",
+        insp_tag: "Concept & Inspiration",
+        insp_title: "จุดเริ่มต้นของ “คดีลับเจ้าตูบ”",
+        insp_sub: "จากคลิปหมาตลก ๆ ที่ชอบดูบนอินเทอร์เน็ต สู่ไอเดียเกมสืบสวนน่ารัก ๆ ที่ให้ผู้เล่นมาสังเกตและจับผิดเจ้าตูบ",
+        insp_story: "<p>เคยไถฟีดไปเจอคลิปหมาตามอินเทอร์เน็ตที่แอบทำข้าวของพัง แล้วพอเจ้าของเดินมาถามว่า <strong>“ใครทำ!”</strong> เจ้าตูบก็พร้อมใจกันทำหน้ามึน ๆ เนียน ๆ เหมือนไม่มีอะไรเกิดขึ้นไหมคะ? ยิ่งบ้านไหนเลี้ยงหมาหลายตัว ยิ่งตลก เพราะมันจะมีอยู่ตัวนึงที่พยายามทำเนียนเกินเบอร์ จนกลายเป็นตัวที่มีพิรุธที่สุดไปซะงั้น</p><p>ส่วนตัวชอบดูคลิปหมาแนวนี้มาก ดูทีไรก็ขำทุกที เลยเกิดไอเดียว่าถ้าเอาความกวน ๆ น่ารัก ๆ แบบนี้มาทำเป็นเกมสืบสวนเล็ก ๆ ให้คนเล่นได้ลองสังเกตและจับผิดเจ้าตูบดู ก็น่าจะสนุกดี — นี่แหละค่ะจุดเริ่มต้นของ <strong>Who Did This? คดีลับเจ้าตูบ</strong></p>",
+        world_title: "โลกของเกมในเวอร์ชันปัจจุบัน",
+        world_desc: "ฉากห้อง 3 มิติที่สร้างขึ้นจากโมเดลต้นฉบับเมื่อเริ่มด่าน พร้อมเคลื่อนกล้องเข้าสู่ฉากโดยไม่ต้องวาร์ปไป Place อื่น",
+        world_item_1: "🏠 ฉากห้อง 3 มิติพร้อมหลักฐานป่วน ๆ รอบตัว",
+        world_item_2: "🐕 ตัวละครเจ้าของสุนัขและเจ้าตูบชิบะสุดน่ารัก",
+        world_item_3: "📂 ธีมแฟ้มคดี ลายอุ้งเท้า กระดูก และหน้าจอโหลดพร้อมเคล็ดลับภาษาไทย",
+        play_tag: "Core Gameplay Loop",
+        play_title: "วิธีเล่นและจังหวะการสอบสวน",
+        play_sub: "เริ่มจากหน้าเมนูเลือกด่านและเจ้าตูบ เข้าสู่ฉาก 3 มิติ รักษาเข็มให้อยู่ในแถบสีเขียว ตอบคำถาม และรับแฟ้มสรุปคดี",
+        step1_title: "เลือกด่าน & เจ้าตูบ",
+        step1_desc: "ดูด่านและเจ้าตูบทั้งหมดได้จากหน้าเมนู ด่านและหมาที่ยังล็อกสามารถดูได้ แต่ต้องผ่านด่านก่อนหน้าหรือซื้อก่อนจึงจะกดเล่นได้",
+        step2_title: "คุมเข็มด้วย A / D",
+        step2_desc: "กด A หรือ D ตามจังหวะเพื่อรักษาเข็มให้อยู่ในแถบสีเขียว ทั้งช่วงคุมหางและช่วงสบตาเจ้าของ",
+        step3_title: "คัตซีน & ตอบคำถาม",
+        step3_desc: "รับมือคำถามภาษาไทยและเหตุการณ์ป่วน ๆ ระหว่างสอบสวน เช่น แมวหลับหรือแมวตื่น",
+        step4_title: "แฟ้มสรุปคดี & สะสม",
+        step4_desc: "ดูเกรดและรางวัลแยกกันชัดเจน รับแต้มไปซื้อเจ้าตูบตัวใหม่ พร้อมสะสมสมุดฉากจบและสถิติ",
+        demo_title: "ลองเล่นกลไกคุมเข็ม (A / D)",
+        demo_safe: "ทำหน้าใส ๆ ไว้! (อยู่ในแถบสีเขียว)",
+        demo_danger: "มีพิรุธแล้ว! รีบกด A หรือ D ดึงเข็มกลับ!",
+        demo_hint: "กดปุ่ม A / D บนคีย์บอร์ด หรือแตะปุ่ม A / D ด้านข้าง เพื่อคุมเข็มให้อยู่ในโซนสีเขียวมิ้นต์",
+        gal_tag: "In-Game Moments",
+        gal_title: "ตัวอย่างฉากและโมเมนต์จากเกมจริง",
+        gal_sub: "ไฮไลต์จากฉากทดสอบและวิดีโอตัวอย่าง (คดีที่ 03 แทะรองเท้า และคดีที่ 04 กระถางแตก) ที่สะท้อนโทนภาพและอารมณ์ขันของเกม",
+        sc1_pill: "คดีที่ 04",
+        sc1_quote: "แม่ถามว่า “ให้แม่เปิดกล้องดูไหมลูก?”",
+        sc1_title: "ฉากสอบสวนจากเจ้าของ",
+        sc1_desc: "เจ้าของยืนถือแฟ้มหลักฐานพร้อมสีหน้าจริงจัง เตรียมไล่ต้อนเจ้าตูบด้วยคำถามสุดกดดัน",
+        sc2_pill: "คดีที่ 04 · เส้นสปีด",
+        sc2_quote: "เจ้าหมาคิดว่า “กระถางล้มเองครับ”",
+        sc2_title: "ทำหน้าใสซื่อสู้กล้อง",
+        sc2_desc: "ซูมหน้าเจ้าตูบพร้อมเอฟเฟกต์เส้นสปีดแบบการ์ตูน และความคิดในใจสุดเนียน",
+        sc3_pill: "คดีที่ 03 · แทะรองเท้า",
+        sc3_badge: "ความสงสัย 0% → 7%",
+        sc3_quote: "คุมหาง & สบตา · “ยื่นจมูกให้แม่เช็ด”",
+        sc3_title: "จังหวะคุมเข็มและเลือกคำตอบ",
+        sc3_desc: "สลับระหว่างคุมหางและสบตาด้วย A/D พร้อมเหตุการณ์แทรกและตัวเลือกคำตอบภาษาไทย 3 ข้อ",
+        sc4_pill: "โดนจับแล้ว! · แฟ้มที่ 04",
+        sc4_quote: "สถานีตำรวจสี่ขา · บทลงโทษ: อาบน้ำทันที!",
+        sc4_title: "ฉากถ่ายรูปผู้ต้องหา & แฟ้มคดี",
+        sc4_desc: "เมื่อความสงสัยพุ่งถึง 100% เจ้าของจะเดินมาอุ้มไปถ่ายรูปผู้ต้องหา พร้อมสรุปหลักฐานและเกรดชัดเจน",
+        cr_tag: "Behind the Scenes",
+        cr_title: "ผู้สร้างเกมและการทำงานร่วมกับ AI",
+        cr_sub: "โปรเจกต์นี้ผสานประสบการณ์ด้าน Product Ownership, UX/UI Design และการพัฒนาซอฟต์แวร์ เข้ากับการใช้ AI เป็นผู้ช่วยลงมือสร้างจริง",
+        cr_human_badge: "Creator & Designer",
+        cr_human_name: "กฤตติยา อาศัยศาสน์ (Kathy)",
+        cr_human_desc: "เป็นผู้คิดแนวคิดเกม ออกแบบการเล่นและประสบการณ์ผู้เล่นด้วยตนเอง ตั้งแต่การวางเงื่อนไขปลดล็อกด่านและเจ้าตูบ การตรวจรับระบบเซฟ การให้ข้อเสนอแนะงานโมเดลและ UI ทั้งเกม การกำหนดแอนิเมชันการ์ดสินค้า ไปจนถึงการตรวจความพอดีของขอบหน้าจอ 6 ขนาด",
+        cr_ai_badge: "AI-Assisted Development",
+        cr_ai_name: "AI ผ่าน Roblox Studio MCP",
+        cr_ai_desc: "ใช้ AI ช่วยด้านการเขียนโค้ดและนำแนวคิดไปพัฒนาเป็นเกมจริงใน Roblox Studio ผ่าน MCP ทั้งการสร้างและปรับปรุงสคริปต์ ระบบด่าน ร้านค้า แอนิเมชันหน้าจอโหลด การแก้ชิ้นส่วนโมเดลที่ซ้อนกัน และการทดสอบปรับแต่ง UI ตามคำสั่งของผู้สร้างอย่างตรงไปตรงมา",
+        rm_tag: "Status & Roadmap",
+        rm_title: "สถานะการพัฒนา (V16–17) & แผนต่อไป",
+        rm_sub: "แยกชัดเจนระหว่างระบบที่พัฒนาแล้ว ส่วนที่ยังรอการยืนยันบนเวอร์ชันเผยแพร่จริง และแผนในอนาคต",
+        st_done_title: "พัฒนาและทดสอบใน V16–17",
+        st_done_1: "ระบบด่านแบบปลดล็อกตามความคืบหน้า ป้องกันการกดข้ามด่าน",
+        st_done_2: "ร้านค้าและเลือกเจ้าตูบ พร้อมการ์ดชิบะ 3 แบบที่มีแอนิเมชันนุ่มนวล",
+        st_done_3: "แต้ม รางวัล เกรด หน้าสรุปแฟ้มคดี สมุดฉากจบ สถิติ และกลไกคุมเข็ม A/D",
+        st_done_4: "หน้า Loading Screen (V17) เจ้าตูบขยับหัว-กลอกตา พร้อมเคล็ดลับภาษาไทย",
+        st_pending_title: "รอการยืนยันบนเวอร์ชันเผยแพร่",
+        st_pending_1: "ระบบเซฟข้ามเซิร์ฟเวอร์จริง (ทดสอบจำลองโหลดผ่านแล้ว แต่รอเปิด API Services ทดสอบจริง)",
+        st_pending_2: "ลิงก์ Roblox URL สาธารณะ และยืนยันว่า V17 เป็นเวอร์ชันที่เผยแพร่ล่าสุด",
+        st_pending_3: "รายชื่อคดีทั้งหมด จำนวนด่าน เงื่อนไขโหมด Single / Multiplayer",
+        st_future_title: "แผนต่อไป (Roadmap)",
+        st_future_1: "<strong>Web Version:</strong> วางแผนพัฒนาเวอร์ชันเล่นบนเว็บในอนาคต (ยังไม่ได้เปิดให้เล่นในปัจจุบัน)",
+        st_future_2: "อัปเดตภาพสกรีนช็อตและวิดีโอเดโมฉบับเต็มบนหน้าเว็บเมื่ออัปโหลดขึ้น GitHub",
+        st_future_3: "เปิดปุ่ม “เล่นบน Roblox” ทันทีเมื่อยืนยัน URL สาธารณะเรียบร้อย",
+        footer_left: "🐾 Who Did This? | คดีลับเจ้าตูบ — ออกแบบโดย กฤตติยา อาศัยศาสน์ (Kathy)",
+        footer_top: "กลับขึ้นด้านบน ↑"
+      },
+      en: {
+        nav_inspiration: "Inspiration",
+        nav_gameplay: "How to Play",
+        nav_gallery: "Scenes",
+        nav_creator: "Creator & AI",
+        nav_roadmap: "Status & Roadmap",
+        hero_eyebrow: "🐾 Roblox Game Showcase · Version 16–17",
+        hero_subtitle: "The Secret Dog Case",
+        hero_lead: "A playful mystery game inspired by those funny dog videos online—something gets knocked over, the owner asks “Who did this?”, and every dog suddenly looks completely innocent.",
+        hero_cta_pending: "🎮 Play on Roblox (Public URL pending)",
+        hero_cta_story: "Read the Story Behind It ↓",
+        meta_platform: "🕹️ Platform: Roblox",
+        meta_release: "📅 Release: January 1, 2027",
+        meta_creator: "👩‍💻 Designed by Kittiya Asaisart (Kathy)",
+        card_case_label: "CASE FILE · DETECTIVE SHIBA",
+        card_speech: "“The flowerpot fell by itself… I swear!”",
+        card_tip_label: "Loading Screen Tip (V17)",
+        insp_tag: "Concept & Inspiration",
+        insp_title: "How “Who Did This?” Began",
+        insp_sub: "Turning everyday hilarious dog videos into a lighthearted, cute observation and mystery game.",
+        insp_story: "<p>You know those funny dog videos online where something gets wrecked, the owner asks <strong>“Who did this?”</strong>, and every dog puts on the most clueless, innocent face? It gets even funnier when there are multiple dogs—because there’s always that one dog trying <em>way</em> too hard to act normal, making it look the most suspicious.</p><p>I love watching clips like that—they’re just so funny. That’s what sparked the idea to turn those moments into a lighthearted little mystery game, and that’s how <strong>Who Did This?</strong> was born.</p>",
+        world_title: "Current Game World",
+        world_desc: "3D room scenes built from original models when a level starts, smoothly moving the camera into the room without teleporting to another Roblox Place.",
+        world_item_1: "🏠 3D room scenes filled with playful household clues",
+        world_item_2: "🐕 Human owner character and adorable Shiba Inu dogs",
+        world_item_3: "📂 Cohesive case-file UI with paw prints, bones, and Thai tips",
+        play_tag: "Core Gameplay Loop",
+        play_title: "How to Play & Core Loop",
+        play_sub: "Pick a case and dog from the menu, enter the 3D room, keep the needle in the green zone, answer questions, and review your case file.",
+        step1_title: "Choose Level & Dog",
+        step1_desc: "Browse all levels and dogs from the menu. Locked levels and unowned dogs can be previewed, but must be unlocked or purchased first.",
+        step2_title: "A / D Needle Control",
+        step2_desc: "Press A or D in rhythm to keep the needle inside the mint-green safe zone during tail and eye-contact phases.",
+        step3_title: "Cutscenes & Questions",
+        step3_desc: "React to Thai interrogation questions and playful mid-scene events like a sleeping or waking cat.",
+        step4_title: "Case File & Collection",
+        step4_desc: "Review clearly separated grades and rewards, earn points to unlock dogs, and fill out your ending collection and stats.",
+        demo_title: "Try the A / D Needle Timing",
+        demo_safe: "Looking innocent! (Inside green zone)",
+        demo_danger: "Looking suspicious! Press A or D to recenter!",
+        demo_hint: "Press A / D on your keyboard or tap the A / D buttons to keep the needle in the mint-green zone.",
+        gal_tag: "In-Game Moments",
+        gal_title: "Highlights from Actual Gameplay",
+        gal_sub: "Moments captured from development tests and the demo clip (Case 03: Chewed Shoe & Case 04: Broken Flowerpot).",
+        sc1_pill: "Case 04",
+        sc1_quote: "Mom asks: “Should I check the camera?”",
+        sc1_title: "The Owner’s Interrogation",
+        sc1_desc: "The owner steps in holding the evidence folder, ready to put the suspect on the spot.",
+        sc2_pill: "Case 04 · Speed Lines",
+        sc2_quote: "Dog thinks: “The pot fell on its own!”",
+        sc2_title: "Acting Completely Innocent",
+        sc2_desc: "Dramatic comic speed-lines zoom in on the Shiba’s wide-eyed, deadpan inner monologue.",
+        sc3_pill: "Case 03 · Chewed Shoe",
+        sc3_badge: "Suspicion 0% → 7%",
+        sc3_quote: "Tail & Eye Contact · “Offer nose to wipe”",
+        sc3_title: "Timing Meter & Thai Choices",
+        sc3_desc: "Balance the A/D meter across tail and eye-contact rounds while picking from 3 comedic responses.",
+        sc4_pill: "Caught! · Case File 04",
+        sc4_quote: "Four-Paw Police Dept · Penalty: Bath Time!",
+        sc4_title: "Mugshot & Case File Summary",
+        sc4_desc: "Hit 100% suspicion and the owner scoops up the dog for a funny mugshot with evidence and grade breakdown.",
+        cr_tag: "Behind the Scenes",
+        cr_title: "Creator & AI-Assisted Development",
+        cr_sub: "Bringing together Product Ownership, UX/UI Design, and Software Development with transparent AI coding assistance.",
+        cr_human_badge: "Creator & Designer",
+        cr_human_name: "Kittiya Asaisart (Kathy)",
+        cr_human_desc: "Conceived the game concept and designed the gameplay and player experience—defining unlock gating, QA-testing progress saving, guiding 3D model and UI polish across 6 screen sizes, and directing shop card animations.",
+        cr_ai_badge: "AI-Assisted Development",
+        cr_ai_name: "AI via Roblox Studio MCP",
+        cr_ai_desc: "Assisted with Luau scripting and implementation inside Roblox Studio via MCP—building level progression, shop cards, the V17 animated loading screen, fixing overlapping character parts, and iterating on UI per the creator’s direction.",
+        rm_tag: "Status & Roadmap",
+        rm_title: "Build Status (V16–17) & Roadmap",
+        rm_sub: "Clearly distinguishing what is built and tested from items pending live confirmation and future plans.",
+        st_done_title: "Built & Tested in V16–17",
+        st_done_1: "Gated level progression with anti-skip checks",
+        st_done_2: "Dog selection & shop with three gently animated Shiba cards",
+        st_done_3: "Points, rewards, grades, case-file result screen, ending collection, stats & A/D meter",
+        st_done_4: "V17 animated loading screen with Shiba head/eye motion and Thai tips",
+        st_pending_title: "Pending Live Confirmation",
+        st_pending_1: "Cross-server progress saving (simulated reload passed; live API Services test pending)",
+        st_pending_2: "Verified public Roblox play URL and confirmation of live V17 publish status",
+        st_pending_3: "Complete case roster, total level count, and Single/Multiplayer mode details",
+        st_future_title: "Future Roadmap",
+        st_future_1: "<strong>Web Version:</strong> Planned for the future (not yet available to play)",
+        st_future_2: "Embed full-resolution screenshots and demo video when hosted on GitHub Pages",
+        st_future_3: "Activate the “Play on Roblox” button once the public Experience URL is confirmed",
+        footer_left: "🐾 Who Did This? | Designed by Kittiya Asaisart (Kathy)",
+        footer_top: "Back to top ↑"
+      }
+    };
+
+    let currentLang = "th";
+
+    function applyLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById("btn-th").classList.toggle("active", lang === "th");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      document.getElementById("btn-th").setAttribute("aria-pressed", lang === "th");
+      document.getElementById("btn-en").setAttribute("aria-pressed", lang === "en");
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (COPY[lang][key] !== undefined) {
+          el.innerHTML = COPY[lang][key];
+        }
+      });
+      updateMeterStatus();
+    }
+
+    document.getElementById("btn-th").addEventListener("click", () => applyLang("th"));
+    document.getElementById("btn-en").addEventListener("click", () => applyLang("en"));
+
+    // Interactive A/D Needle Mini-Demo
+    let needlePos = 50;
+    let driftDir = 1;
+    const needleEl = document.getElementById("meter-needle");
+    const statusEl = document.getElementById("meter-status");
+    const keyA = document.getElementById("key-a");
+    const keyD = document.getElementById("key-d");
+
+    function updateMeterStatus() {
+      const inGreen = needlePos >= 34 && needlePos <= 66;
+      statusEl.classList.toggle("danger", !inGreen);
+      statusEl.textContent = inGreen ? COPY[currentLang].demo_safe : COPY[currentLang].demo_danger;
+    }
+
+    function nudge(delta, btn) {
+      needlePos = Math.max(6, Math.min(94, needlePos + delta));
+      needleEl.style.left = needlePos + "%";
+      updateMeterStatus();
+      if (btn) {
+        btn.classList.add("pressed");
+        setTimeout(() => btn.classList.remove("pressed"), 120);
+      }
+    }
+
+    keyA.addEventListener("click", () => nudge(-11, keyA));
+    keyD.addEventListener("click", () => nudge(11, keyD));
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "a" || e.key === "A") nudge(-11, keyA);
+      if (e.key === "d" || e.key === "D") nudge(11, keyD);
+    });
+
+    setInterval(() => {
+      if (Math.random() < 0.08) driftDir *= -1;
+      needlePos = Math.max(6, Math.min(94, needlePos + driftDir * 1.4));
+      if (needlePos <= 8) driftDir = 1;
+      if (needlePos >= 92) driftDir = -1;
+      needleEl.style.left = needlePos + "%";
+      updateMeterStatus();
+    }, 90);
+  </script>
+</body>
+</html>
